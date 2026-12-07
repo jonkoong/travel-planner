@@ -1,0 +1,18 @@
+# secrets and personal inputs
+.env
+
+# your own city folders: ignore every top-level folder except the skills and examples
+/*/
+!/skills/
+!/docs/
+!/examples/
+!/.claude-plugin/
+
+# raw Reddit dumps and parsed output stay local wherever they are
+_archive/
+
+# editor and OS noise
+.DS_Store
+__pycache__/
+.obsidian/
+skills/itinerary-planner/trial-log.md

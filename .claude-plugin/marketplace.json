@@ -1,0 +1,15 @@
+{
+  "name": "travel-planner",
+  "description": "Travel planning skills: rank Reddit recommendations, find places that match your interests, and plan the days",
+  "owner": {
+    "name": "jonkoong"
+  },
+  "plugins": [
+    {
+      "name": "travel-planner",
+      "description": "Turn pasted Reddit threads into ranked place lists, find places that match your own interests, and plan a day-by-day itinerary",
+      "source": "./",
+      "version": "1.0.0"
+    }
+  ]
+}

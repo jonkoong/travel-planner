@@ -15,7 +15,7 @@
 
 <table>
   <tr>
-    <td align="center" width="30%" valign="bottom"><img src="docs/assets/hero-reddit.png" alt="A Reddit thread, ranked" width="100%"><br><b>1. Reddit, ranked</b><br><sub>Pasted threads become an evidence-backed shortlist</sub></td>
+    <td align="center" width="30%" valign="bottom"><img src="docs/assets/hero-reddit.png" alt="A Reddit thread, ranked" width="100%"><br><b>1. Reddit, ranked</b><br><sub>Reddit threads become an evidence-backed shortlist</sub></td>
     <td align="center" width="38%" valign="bottom"><img src="docs/assets/hero-maps.png" alt="A Google Maps save list" width="100%"><br><b>2. Google Maps lists</b><br><sub>Save shortlisted places to Google Maps</sub></td>
     <td align="center" width="32%" valign="bottom"><img src="docs/assets/hero-itinerary.png" alt="A day-by-day itinerary" width="100%"><br><b>3. Day-by-day plan</b><br><sub>Generate an itinerary according to your travel preferences</sub></td>
   </tr>
@@ -34,7 +34,7 @@ In Claude Code:
 
 | Skill                                         | What it does                                                                                            |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `/travel-planner:reddit-sentiment-analysis` | Parses Reddit threads you paste and writes a ranked doc per topic (food, desserts, drinks, activities). |
+| `/travel-planner:reddit-sentiment-analysis` | Finds Reddit threads and writes a ranked markdown per topic (food, desserts, drinks, activities). |
 | `/travel-planner:personal-search`           | Finds places that match your own want-to and avoid lists. No ranking.                                   |
 | `/travel-planner:itinerary-planner`         | Turns the places you marked `must` or `could` into a day-by-day plan, with Google Maps save lists.  |
 
@@ -69,37 +69,20 @@ GMAP_DEMO=your-google-maps-api-key
 
 ### 3️⃣a Rank what locals recommend
 
-Google one search per area and interest, and open the best threads:
-
-> `best food in Nashville reddit` · `best cafes in Nashville reddit` · `things to do in Nashville reddit`
-
-For each thread, copy it **wholesale** into a markdown file at `<city>/raw-<topic>.md`, e.g. `nashville/raw-food.md`.
-
-<details>
-<summary><b>How to copy a thread so nothing is lost</b></summary>
-
-Click at the top of the post, shift-click after the last comment, then copy. `Cmd+A` drops the vote counts, so select by shift-click instead. Paste several threads of the same topic into the same file.
-
-</details>
-
-Your folder should looks like this:
+Call the skill with a city and the topics you want:
 
 ```
-my-trip/
-├── preferences.md
-├── .env
-└── nashville/
-    ├── raw-food.md
-    └── raw-cafes.md
+/travel-planner:reddit-sentiment-analysis Nashville food and desserts
 ```
 
-Then rank them by calling the ``reddit-sentiment-analysis`` skill:
+It asks you twice, and does the rest itself:
 
-```
-/travel-planner:reddit-sentiment-analysis
-```
+1. **Refine the search:** it suggests subreddits and keywords, and you approve or change them.
+2. It finds and fetches the matching Reddit threads from the [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift) archive.
+3. **Refine the ranking:** it lists the categories it found, and you choose which to keep, merge, or drop.
+4. It writes one ranked markdown per topic, such as `nashville/food.md`. See [`examples/nashville/`](examples/nashville/) for finished ones.
 
-It parses the dump, asks a few questions (exclusions, categories), then writes `nashville/food.md`. See [`examples/`](examples/) for finished docs.
+> ⏳ Arctic Shift is a free service and is often busy, so the search is slow on purpose. One topic can take up to 1 hour. If it stops, run it again and it continues from where it stopped.
 
 ### 3️⃣b Find things you like (optional)
 
@@ -143,7 +126,7 @@ Fill in the top sections (dates, flights, where you're staying, transport, anyth
 | Shortlist and Maps save lists | [`shortlist.md`](examples/nashville/shortlist.md) |
 | Day-by-day itinerary | [`itinerary.md`](examples/nashville/itinerary.md): a 5-day trip with a Huntsville day trip |
 
-[`examples/`](examples/) also has finished ranking docs for Seattle, Chicago, Portland and Tampa. Raw Reddit dumps and parsed JSON are not shipped.
+The fetched Reddit JSON is not shipped.
 
 <p align="center">
   <img src="docs/assets/otter-sitting-cutout.png" alt="A sitting otter" height="120">

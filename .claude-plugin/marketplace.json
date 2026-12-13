@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "travel-planner",
-      "description": "Turn pasted Reddit threads into ranked place lists, find places that match your own interests, and plan a day-by-day itinerary",
+      "description": "Turn Reddit threads into ranked place lists, find places that match your own interests, and plan a day-by-day itinerary",
       "source": "./",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

@@ -16,7 +16,7 @@ Run it once per city, any time after the areas and dates are set. It is optional
 - The city, which names the folder (see the reddit-sentiment-analysis skill, Folder layout).
 - The areas to search (e.g. Seattle, Tacoma, Gig Harbor, Bellevue). Locals and Reddit treat them as different places. Take them from `<city>/itinerary.md` if it exists. Otherwise propose areas and ask the user to confirm or change them before researching.
 - The travel dates or time of year. Take them from `<city>/itinerary.md` if it exists. Otherwise ask the user before researching.
-- Optional: a few pasted Reddit threads for the city, parsed per the reddit-sentiment-analysis skill, Parse.
+- Optional: the Reddit threads already fetched for the city by the reddit-sentiment-analysis skill, in `<city>/_archive/raw-<topic>.json`.
 
 ---
 
@@ -24,7 +24,7 @@ Run it once per city, any time after the areas and dates are set. It is optional
 
 1. Settle the areas and the travel dates or time of year, from `<city>/itinerary.md` if it has them. Otherwise propose areas, using the ones the city's ranking docs already cover (a `tacoma-food.md` means Tacoma) and nearby places visitors treat as separate, then ask the user to confirm or change them and to give the dates or time of year.
 2. Read `preferences.md`. Each `Want to` line is one search target.
-3. For each target, search each area separately: web search first, then own knowledge, then any pasted threads.
+3. For each target, search each area separately: web search first, then own knowledge, then any fetched threads.
 4. Keep every real option, with no ranking or cap. Invent no place, hours, price, or booking rule.
 5. Treat `Avoid` as a filter: don't search for it, list it, or mention it in the doc.
 6. Check each option against the travel dates. Keep seasonal, closed, and permit-gated options and note them in Remarks.

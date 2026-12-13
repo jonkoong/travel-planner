@@ -32,11 +32,11 @@ In Claude Code:
 /plugin install travel-planner@travel-planner
 ```
 
-| Skill                                         | What it does                                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `/travel-planner:reddit-sentiment-analysis` | Finds Reddit threads and writes a ranked markdown per topic (food, desserts, drinks, activities). |
-| `/travel-planner:personal-search`           | Finds places that match your own want-to and avoid lists. No ranking.                                   |
-| `/travel-planner:itinerary-planner`         | Turns the places you marked `must` or `could` into a day-by-day plan, with Google Maps save lists.  |
+| Skill                                         | What it does                                                                                           |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `/travel-planner:reddit-sentiment-analysis` | Finds Reddit threads and writes a ranked markdown per topic (food, desserts, drinks, activities).      |
+| `/travel-planner:personal-search`           | Finds places that match your own want-to and avoid lists. No ranking.                                  |
+| `/travel-planner:itinerary-planner`         | Turns the places you marked `must` or `could` into a day-by-day plan, with Google Maps save lists. |
 
 ---
 
@@ -69,7 +69,7 @@ GMAP_DEMO=your-google-maps-api-key
 
 ### 3️⃣a Rank what locals recommend
 
-Call the skill with a city and the topics you want:
+Call the skill with a city or area and the topics to research:
 
 ```
 /travel-planner:reddit-sentiment-analysis Nashville food and desserts
@@ -77,12 +77,12 @@ Call the skill with a city and the topics you want:
 
 It asks you twice, and does the rest itself:
 
-1. **Refine the search:** it suggests subreddits and keywords, and you approve or change them.
-2. It finds and fetches the matching Reddit threads from the [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift) archive.
-3. **Refine the ranking:** it lists the categories it found, and you choose which to keep, merge, or drop.
-4. It writes one ranked markdown per topic, such as `nashville/food.md`. See [`examples/nashville/`](examples/nashville/) for finished ones.
+1. An agent suggests a list of subreddits to search through and keywords search terms for your approval.
+2. Once approved, it finds and fetches the matching Reddit threads from the [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift) archive.
+3. It then refines the rankings by listing the categories it found, letting you choose which to keep, merge, or drop.
+4. It writes one ranked markdown per topic, such as `nashville/food.md`. See [`examples/nashville/`](examples/nashville/) for examples.
 
-> ⏳ Arctic Shift is a free service and is often busy, so the search is slow on purpose. One topic can take up to 1 hour. If it stops, run it again and it continues from where it stopped.
+> ⏳ Note: Arctic Shift is a free service and is often busy, so the search is deliberately slow - one topic can take up to 1 hour. If it stops, run it again and the agent will continue on from where it stopped automatically.
 
 ### 3️⃣b Find things you like (optional)
 
@@ -110,9 +110,9 @@ Open each doc and fill the **Mark** column:
 /travel-planner:itinerary-planner
 ```
 
-It builds `shortlist.md` with **Google Maps save-list links** (save them in your Maps app), and creates `nashville/itinerary.md`. 
+It builds `shortlist.md` with **Google Maps save-list links** (save them in your Maps app), and creates `nashville/itinerary.md`.
 
-Fill in the top sections (dates, flights, where you're staying, transport, anything booked) and it proposes the day-by-day plan. 
+Fill in the top sections (dates, flights, where you're staying, transport, anything booked) and it proposes the day-by-day plan.
 
 ---
 
@@ -120,11 +120,11 @@ Fill in the top sections (dates, flights, where you're staying, transport, anyth
 
 [`examples/nashville/`](examples/nashville/) follows one trip through the pipeline, from ranked threads to a day-by-day plan. The flights, hotel and bookings are made up.
 
-| Step | File |
-| --- | --- |
-| Rank what locals recommend | [`food.md`](examples/nashville/food.md) · [`dessert.md`](examples/nashville/dessert.md) · [`matcha.md`](examples/nashville/matcha.md) · [`thrift.md`](examples/nashville/thrift.md) |
-| Shortlist and Maps save lists | [`shortlist.md`](examples/nashville/shortlist.md) |
-| Day-by-day itinerary | [`itinerary.md`](examples/nashville/itinerary.md): a 5-day trip with a Huntsville day trip |
+| Step                          | File                                                                                                                                                                                       |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Rank what locals recommend    | [`food.md`](examples/nashville/food.md) · [`dessert.md`](examples/nashville/dessert.md) · [`matcha.md`](examples/nashville/matcha.md) · [`thrift.md`](examples/nashville/thrift.md) |
+| Shortlist and Maps save lists | [`shortlist.md`](examples/nashville/shortlist.md)                                                                                                                                         |
+| Day-by-day itinerary          | [`itinerary.md`](examples/nashville/itinerary.md): a 5-day trip with a Huntsville day trip                                                                                                |
 
 The fetched Reddit JSON is not shipped.
 
